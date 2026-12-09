@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <meta name="description" content="Талмирис — энциклопедия фэнтезийного мира.">
+  <title>Талмирис — энциклопедия мира</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Талмирис — главная">
+      <span class="brand-mark">✧</span>
+      <span><b>ТАЛМИРИС</b><small>ЭНЦИКЛОПЕДИЯ МИРА</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="mainNav">
+      <a href="#home" data-nav="home">Главная</a>
+      <a href="#catalog" data-nav="catalog">Библиотека</a>
+      <a href="#maps" data-nav="maps">География</a>
+      <a href="#about" data-nav="about">О проекте</a>
+      <button class="nav-admin" id="adminOpen">Редактор</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">ХРОНИКИ ИЗВЕСТНОГО МИРА</p>
+        <h1>Добро пожаловать<br><em>в Талмирис</em></h1>
+        <p class="hero-lead">Мир древних цивилизаций, забытых эпох, магии и великих историй.</p>
+        <a class="gold-button" href="#catalog">Открыть энциклопедию <span>↗</span></a>
+      </div>
+      <div class="hero-bottom"><span>МИР ВОЗРАСТОМ 2,8 МЛРД ЛЕТ</span><span>КОНТИНЕНТАЛЬНЫЙ ГОД — 454</span></div>
+    </section>
+
+    <section class="search-wrap" aria-label="Поиск по энциклопедии">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" type="search" placeholder="Найти расу, государство, божество, персонажа..." autocomplete="off">
+        <kbd>ПОИСК</kbd>
+      </div>
+      <p id="searchHint">Ищите по названиям, категориям и содержанию статей.</p>
+    </section>
+
+    <section class="section intro-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">ПУТЕВОДИТЕЛЬ</p><h2>Изучайте мир</h2></div>
+        <p class="section-note">Собрание сведений о землях, народах, верованиях и силах Талмириса.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow">АРХИВ ЗНАНИЙ</p><h2 id="catalogTitle">Материалы энциклопедии</h2></div>
+        <div class="filter-area">
+          <select id="categoryFilter" aria-label="Фильтр по категории"><option value="all">Все разделы</option></select>
+          <select id="sortFilter" aria-label="Сортировка"><option value="featured">Сначала важные</option><option value="az">По алфавиту</option></select>
+        </div>
+      </div>
+      <div id="resultCount" class="result-count"></div>
+      <div class="article-grid" id="articleGrid"></div>
+      <div id="emptyState" class="empty-state" hidden>По вашему запросу ничего не найдено. Попробуйте изменить формулировку.</div>
+    </section>
+
+    <section class="map-feature" id="maps">
+      <div class="map-copy">
+        <p class="eyebrow">АТЛАС ТАЛМИРИСА</p>
+        <h2>Земли, острова<br>и неизвестные края</h2>
+        <p>Географический раздел предназначен для описания континентов, островов, государств, городов и важных мест. Добавляйте собственные карты через редактор.</p>
+        <a class="text-link" href="#catalog" data-category-link="География">Смотреть материалы <span>→</span></a>
+      </div>
+      <div class="map-placeholder">
+        <div class="compass">✧<small>N</small></div>
+        <div class="map-label">КАРТА МИРА</div>
+        <p>Здесь будет карта Талмириса</p>
+        <small>Загрузите изображение карты через редактор или добавьте его в материалы.</small>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <p class="eyebrow">ОБ ЭНЦИКЛОПЕДИИ</p>
+      <h2>Живая летопись мира</h2>
+      <p>Этот сайт — личная энциклопедия Талмириса. Его разделы можно постепенно наполнять каноничными сведениями, заметками кампании, иллюстрациями и историческими документами.</p>
+      <p class="disclaimer">Неуточнённые сведения отмечаются как неизвестные или находящиеся в разработке. Редактор не должен автоматически превращать предположения в канон.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">✧</span><span><b>ТАЛМИРИС</b><small>ЭНЦИКЛОПЕДИЯ МИРА</small></span></a>
+    <span>© Талмирис · Авторский мир и материалы</span>
+    <a href="#home">Наверх ↑</a>
+  </footer>
+
+  <div class="modal-backdrop" id="articleModal" hidden>
+    <article class="article-modal">
+      <button class="modal-close" data-close="articleModal" aria-label="Закрыть">×</button>
+      <div id="articleDetail"></div>
+    </article>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="admin-panel">
+      <button class="modal-close" data-close="adminModal" aria-label="Закрыть">×</button>
+      <p class="eyebrow">УПРАВЛЕНИЕ ЭНЦИКЛОПЕДИЕЙ</p>
+      <h2>Редактор материалов</h2>
+      <div class="admin-warning"><b>Важно:</b> изменения редактора сохраняются в этом браузере. Чтобы опубликовать их для всех посетителей GitHub Pages, скачайте JSON и замените файл <code>data.js</code> вручную либо отредактируйте исходные данные.</div>
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="edit">Материалы</button>
+        <button class="tab" data-tab="new">Добавить</button>
+        <button class="tab" data-tab="backup">Импорт / экспорт</button>
+      </div>
+      <div id="adminEdit" class="admin-content">
+        <div class="admin-list" id="adminList"></div>
+        <div class="admin-form" id="editForm" hidden></div>
+      </div>
+      <div id="adminNew" class="admin-content" hidden></div>
+      <div id="adminBackup" class="admin-content" hidden>
+        <p>Экспортируйте текущую библиотеку в JSON-файл или загрузите ранее сохранённую копию.</p>
+        <button class="gold-button" id="exportBtn">Скачать JSON</button>
+        <label class="upload-label">Импортировать JSON<input type="file" id="importInput" accept="application/json,.json"></label>
+        <button class="subtle-button" id="resetBtn">Сбросить локальные изменения</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
